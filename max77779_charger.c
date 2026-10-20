@@ -3547,8 +3547,8 @@ static int max77779_chg_irq_setup(struct max77779_chgr_data *data)
 	data->disable_internal_irq_handler =
 		of_property_read_bool(dev->of_node, "max77779,disable-internal-irq-handler");
 
-	data->domain = irq_domain_add_linear(dev->of_node, MAX77779_CHG_NUM_IRQS,
-					     &irq_domain_simple_ops, data);
+	data->domain = irq_domain_create_linear(dev_fwnode(dev), MAX77779_CHG_NUM_IRQS,
+						&irq_domain_simple_ops, data);
 	if (!data->domain) {
 		dev_err(data->dev, "Unable to get irq domain\n");
 		return -ENODEV;
